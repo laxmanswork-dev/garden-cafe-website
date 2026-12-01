@@ -36,7 +36,13 @@ export function seoTags({ title, description, path, image, type = 'website', noI
   const canonical = noIndex ? null : absoluteUrl(path)
   const ogImage = image ?? defaults.defaultImage
   const ogImageUrl = ogImage ? absoluteUrl(ogImage.src) : null
-  const robots = noIndex || !defaults.allowIndexing ? 'noindex, nofollow' : 'index, follow'
+  // Pages kept out of results (404) still let crawlers follow their links
+  // back into the site.
+  const robots = !defaults.allowIndexing
+    ? 'noindex, nofollow'
+    : noIndex
+      ? 'noindex, follow'
+      : 'index, follow'
 
   const meta = [
     { name: 'description', content: metaDescription },

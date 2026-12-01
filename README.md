@@ -177,7 +177,7 @@ Each page renders exactly one `<Seo>`. Approved titles and descriptions live in 
 
 The homepage also carries one `CafeOrCoffeeShop` JSON-LD block (`src/utils/structuredData.js`), from the confirmed business details only.
 
-The production origin is `seo.siteUrl` (`https://gardencafekanyakumari.com`). From it the build writes canonical URLs, `og:url`, the café's `url` and `WebSite` entry, `sitemap.xml` (`/`, `/menu`, `/our-story`) and the robots.txt `Sitemap:` line. `og:image` is omitted until `seo.defaultImage` is supplied. **Indexing is still disabled** (`allowIndexing: false`): every page says `noindex, nofollow` until the launch checks below pass.
+The production origin is `seo.siteUrl` (`https://gardencafekanyakumari.com`). From it the build writes canonical URLs, `og:url`, the café's `url` and `WebSite` entry, `sitemap.xml` (`/`, `/menu`, `/our-story`) and the robots.txt `Sitemap:` line. `og:image` is omitted until `seo.defaultImage` is supplied. **Indexing is on** (`allowIndexing: true`): `/`, `/menu` and `/our-story` say `index, follow`; the 404 page says `noindex, follow`. Setting it to `false` puts `noindex, nofollow` on every page.
 
 ### Accessibility
 

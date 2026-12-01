@@ -135,5 +135,5 @@ export const seo = {
   defaultImage: null, // PLACEHOLDER — { src: '/images/og/….jpg', width: 1200, height: 630, alt }
   twitterHandle: null, // PLACEHOLDER — '@handle' if the cafe uses X/Twitter
   themeColor: '#F7F5EF', // --color-paper
-  allowIndexing: false, // set to true once the launch checks in README (Deployment) pass
+  allowIndexing: true, // false puts noindex on every page (see README, Deployment)
 }
