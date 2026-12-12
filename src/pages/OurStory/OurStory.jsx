@@ -50,6 +50,8 @@ export default function OurStory() {
                 {...ownerPhoto}
                 ratio="4 / 5"
                 sizes="(min-width: 48em) 40vw, calc(100vw - 2.5rem)"
+                // The page's largest paint (Lighthouse LCP): load it at once.
+                priority
               />
             ) : (
               <div className="story-body__placeholder" aria-hidden="true" />

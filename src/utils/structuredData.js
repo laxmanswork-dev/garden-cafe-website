@@ -14,11 +14,21 @@ function openingHours() {
   })
 }
 
+// The cafe's own photographs, as shown in The Cafe section (sections/ThePlace).
+const PHOTOS = [
+  '/images/cafe/place/open-air.webp',
+  '/images/cafe/place/take-your-time.webp',
+  '/images/cafe/place/night-web.webp',
+  '/images/cafe/place/good-food.webp',
+]
+
 /**
  * The cafe as Schema.org structured data (JSON-LD), for the homepage only —
  * the page that shows the address, hours and phone. Every value comes from
- * data/cafeData.js; nothing is added that the cafe has not confirmed (no
- * coordinates, ratings, reviews, prices or social profiles).
+ * data/cafeData.js or the site's own pages and photographs; nothing is added
+ * that the cafe has not confirmed (no coordinates, ratings, reviews, prices
+ * or social profiles). `servesCuisine` repeats the approved homepage
+ * description ("South Indian favourites").
  *
  * `url` is added once seo.siteUrl (the production domain) is set; until
  * then it is left out rather than pointing anywhere provisional. The same
@@ -46,10 +56,20 @@ export function cafeStructuredData() {
   if (!seo.siteUrl) return { '@context': 'https://schema.org', ...business }
 
   const site = new URL('/', seo.siteUrl).href
+  const absolute = (path) => new URL(path, seo.siteUrl).href
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { ...business, '@id': `${site}#cafe`, url: site },
+      {
+        ...business,
+        '@id': `${site}#cafe`,
+        alternateName: cafe.name, // the wordmark on the site: "Garden Cafe"
+        url: site,
+        logo: absolute('/favicon-512.png'),
+        image: PHOTOS.map(absolute),
+        hasMenu: absolute(cafe.links.fullMenu),
+        servesCuisine: 'South Indian',
+      },
       { '@type': 'WebSite', '@id': `${site}#website`, name: seo.siteName, url: site },
     ],
   }

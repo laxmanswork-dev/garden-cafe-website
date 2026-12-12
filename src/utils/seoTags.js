@@ -62,7 +62,11 @@ export function seoTags({ title, description, path, image, type = 'website', noI
     ogImageUrl && { property: 'og:image:alt', content: ogImage.alt },
 
     // Twitter / X
-    { name: 'twitter:card', content: ogImageUrl ? 'summary_large_image' : 'summary' },
+    // A square image (the badge) suits the small card; a wide photo the large one.
+    {
+      name: 'twitter:card',
+      content: ogImageUrl && ogImage.width > ogImage.height ? 'summary_large_image' : 'summary',
+    },
     { name: 'twitter:title', content: fullTitle },
     { name: 'twitter:description', content: metaDescription },
     ogImageUrl && { name: 'twitter:image', content: ogImageUrl },

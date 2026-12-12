@@ -118,9 +118,8 @@ export const navigation = [
 ]
 
 /**
- * SEO defaults consumed by components/Seo.
- * Indexing stays disabled until launch, so nothing provisional can end up
- * in search results.
+ * SEO defaults consumed by components/Seo and the build (vite.config.js).
+ * Indexing is on since launch (allowIndexing); the 404 page stays noindex.
  */
 export const seo = {
   siteName: 'Garden Cafe',
@@ -132,7 +131,14 @@ export const seo = {
     'Garden Cafe is an open-air space designed for good food, easy conversations and time spent together.',
   siteUrl: 'https://gardencafekanyakumari.com', // production origin (no trailing slash)
   locale: null, // PLACEHOLDER — Open Graph locale, e.g. 'en_GB'
-  defaultImage: null, // PLACEHOLDER — { src: '/images/og/….jpg', width: 1200, height: 630, alt }
+  // Link-preview image (og:image): the cafe's badge until a 1200×630 photo
+  // is chosen — a wide image switches the Twitter card to the large one.
+  defaultImage: {
+    src: '/favicon-512.png',
+    width: 512,
+    height: 512,
+    alt: 'The Garden Cafe badge: a steaming cup with the words Hot, Cold, Snacks',
+  },
   twitterHandle: null, // PLACEHOLDER — '@handle' if the cafe uses X/Twitter
   themeColor: '#F7F5EF', // --color-paper
   allowIndexing: true, // false puts noindex on every page (see README, Deployment)

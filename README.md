@@ -44,7 +44,9 @@ In development, **`/_system`** shows the design system reference: colour, type s
 
 ```
 public/
-  favicon.svg            temporary mark, to be replaced with the final identity
+  favicon.ico, favicon-{32,48,192,512}.png, apple-touch-icon.png
+                         the Garden Cafe badge (from _source-assets/…/garden-cafe-logo-original.png)
+  site.webmanifest       names the 192/512 icons
   robots.txt
   fonts/                 self-hosted WOFF2 files (see "Fonts")
   images/{cafe,food,gallery}/   real Garden Cafe photography only
@@ -175,9 +177,9 @@ Use real Garden Cafe photography only. Export each photo at 640/960/1280/1920 wi
 
 Each page renders exactly one `<Seo>`. Approved titles and descriptions live in `src/data/pageMeta.js`; defaults in `seo` in `cafeData.js`. The tags are built once (`src/utils/seoTags.js`) and written twice: by `<Seo>` in the browser, and by the build into each page's HTML file (`index.html`, `menu.html`, `our-story.html`, `404.html` — `pageHeads` in `vite.config.js`) for link previews and crawlers that don't run JavaScript. `main.jsx` removes the static copies before React renders, so a page never has two sets.
 
-The homepage also carries one `CafeOrCoffeeShop` JSON-LD block (`src/utils/structuredData.js`), from the confirmed business details only.
+The homepage also carries one `CafeOrCoffeeShop` JSON-LD block (`src/utils/structuredData.js`), from the confirmed business details only (name, wordmark as alternateName, address, phone, hours, logo, the four Cafe photos, menu URL, cuisine). No coordinates, price range, social profiles or ratings until the cafe supplies them.
 
-The production origin is `seo.siteUrl` (`https://gardencafekanyakumari.com`). From it the build writes canonical URLs, `og:url`, the café's `url` and `WebSite` entry, `sitemap.xml` (`/`, `/menu`, `/our-story`) and the robots.txt `Sitemap:` line. `og:image` is omitted until `seo.defaultImage` is supplied. **Indexing is on** (`allowIndexing: true`): `/`, `/menu` and `/our-story` say `index, follow`; the 404 page says `noindex, follow`. Setting it to `false` puts `noindex, nofollow` on every page.
+The production origin is `seo.siteUrl` (`https://gardencafekanyakumari.com`). From it the build writes canonical URLs, `og:url`, the café's `url` and `WebSite` entry, `sitemap.xml` (`/`, `/menu`, `/our-story`) and the robots.txt `Sitemap:` line. `og:image` is `seo.defaultImage` — the 512 px badge for now; a 1200 × 630 photo there switches the Twitter card to `summary_large_image`. **Indexing is on** (`allowIndexing: true`): `/`, `/menu` and `/our-story` say `index, follow`; the 404 page says `noindex, follow`. Setting it to `false` puts `noindex, nofollow` on every page.
 
 ### Accessibility
 
